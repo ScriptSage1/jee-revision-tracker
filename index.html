@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#f5efe5" />
+<title>JEE Main · Revision Companion</title>
+<style>
+  :root{
+    --bg:#f5efe5; --paper:#fffdf8; --paper-2:#fbf7ef; --ink:#30251e; --muted:#827468;
+    --line:#e8dccb; --brown:#704d37; --brown-deep:#4d3427; --tan:#bd8a61; --tan-soft:#f0e2d1;
+    --sage:#687d63; --sage-soft:#e8eee3; --rose:#a96c57; --shadow:0 18px 50px rgba(85,58,39,.09);
+    --radius:22px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 8% 4%,rgba(201,166,128,.16),transparent 32%),radial-gradient(ellipse at 93% 24%,rgba(190,162,127,.12),transparent 28%),var(--bg);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
+  button,input,textarea,select{font:inherit}
+  button{cursor:pointer}
+  .shell{max-width:1440px;margin:0 auto;padding:28px clamp(16px,3vw,42px) 100px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:25px}
+  .brand{display:flex;align-items:center;gap:11px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--brown)}
+  .brand-mark{width:38px;height:38px;border-radius:13px;background:var(--brown);color:#fff8ef;display:grid;place-items:center;font-family:Georgia,serif;font-size:18px;box-shadow:0 6px 15px rgba(75,49,32,.18)}
+  .top-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .pill-note{font-size:12px;color:var(--muted);background:rgba(255,253,248,.72);border:1px solid var(--line);padding:8px 12px;border-radius:99px}
+  .btn{border:1px solid var(--line);background:var(--paper);color:var(--brown-deep);border-radius:12px;padding:9px 13px;font-weight:700;font-size:12px;transition:transform .2s,box-shadow .2s,background .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 17px rgba(80,54,37,.11)}
+  .btn.primary{background:var(--brown);border-color:var(--brown);color:#fff8ef}
+  .btn.ghost{background:transparent}
+  .hero{position:relative;overflow:hidden;border-radius:30px;background:linear-gradient(122deg,#4d3427 0%,#75513a 58%,#9a704f 100%);color:#fff8ef;padding:clamp(25px,4vw,45px);box-shadow:0 24px 55px rgba(78,53,37,.19);margin-bottom:20px}
+  .hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(255,248,239,.16);border-radius:50%;pointer-events:none}
+  .hero:before{width:390px;height:390px;right:-85px;top:-230px}.hero:after{width:260px;height:260px;right:85px;bottom:-220px}
+  .hero-inner{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+  .eyebrow{font-size:11px;letter-spacing:.19em;text-transform:uppercase;color:#e3cdb8;font-weight:800;margin-bottom:11px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,5vw,58px);font-weight:500;letter-spacing:-.045em;line-height:1.02;margin:0 0 12px}
+  .hero p{margin:0;max-width:670px;color:#f0e1d2;font-size:14px}
+  .hero-date{text-align:right;min-width:145px;color:#f2dfca}
+  .hero-date strong{display:block;font-family:Georgia,serif;font-size:27px;font-weight:500;color:white}
+  .hero-date span{font-size:11px;text-transform:uppercase;letter-spacing:.13em}
+  .stats{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:13px;margin-bottom:22px}
+  .stat{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:17px 18px;box-shadow:0 5px 18px rgba(85,58,39,.035);min-width:0}
+  .stat-label{font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);font-weight:800}
+  .stat-value{font-family:Georgia,serif;font-size:28px;line-height:1.1;margin-top:7px;color:var(--brown-deep)}
+  .stat-sub{font-size:11px;color:var(--muted);margin-top:5px}
+  .progress-track{height:7px;border-radius:99px;background:#eee5d9;overflow:hidden;margin-top:12px}
+  .progress-fill{height:100%;width:0;background:linear-gradient(90deg,#a77752,#6b7e63);border-radius:99px;transition:width .55s cubic-bezier(.2,.8,.2,1)}
+  .layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:19px;align-items:start}
+  .sidebar,.main-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .sidebar{padding:18px;position:sticky;top:16px}
+  .side-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .side-head h2,.section-title{font-family:Georgia,serif;font-weight:500;font-size:21px;margin:0;color:var(--brown-deep)}
+  .tiny-count{font-size:10px;color:var(--muted);background:var(--paper-2);padding:5px 8px;border-radius:99px;border:1px solid var(--line)}
+  .search-wrap{position:relative;margin-bottom:10px}
+  .search-wrap input{width:100%;border:1px solid var(--line);background:#fcf9f3;border-radius:12px;padding:11px 12px 11px 36px;outline:none;color:var(--ink);font-size:12px;transition:border .2s,box-shadow .2s}
+  .search-wrap input:focus,.select:focus,.notes:focus{border-color:#bd926b;box-shadow:0 0 0 3px rgba(189,138,97,.15)}
+  .search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#9b8978;font-size:15px}
+  .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+  .select{width:100%;border:1px solid var(--line);background:#fcf9f3;color:var(--brown-deep);border-radius:10px;padding:9px 8px;font-size:11px;outline:none}
+  .pending-toggle{grid-column:1/-1;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px;padding:3px 1px;cursor:pointer}
+  .pending-toggle input{accent-color:var(--brown)}
+  .day-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-height:490px;overflow:auto;padding:2px 2px 4px}
+  .day-btn{position:relative;border:1px solid transparent;background:#f8f2e9;color:#756453;border-radius:10px;aspect-ratio:1.1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:all .2s}
+  .day-btn b{font-size:12px}.day-btn small{font-size:8px;color:#9a8979}
+  .day-btn:hover{background:#f0e2d1;transform:translateY(-2px)}
+  .day-btn.active{background:var(--brown);border-color:var(--brown);color:#fff8ef;box-shadow:0 5px 12px rgba(78,53,37,.19)}
+  .day-btn.active small{color:#e9d8c8}
+  .day-btn.complete:after{content:"";position:absolute;top:4px;right:4px;width:5px;height:5px;border-radius:50%;background:#8da27c}
+  .day-btn.today:not(.active){border-color:#bd8a61;background:#fbf0e2}
+  .side-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px;margin-top:12px;color:var(--muted);font-size:10px}
+  .legend-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8da27c;margin-right:5px}
+  .main-card{padding:clamp(17px,2.3vw,28px);min-height:650px}
+  .day-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:18px}
+  .day-kicker{display:flex;align-items:center;gap:8px;color:var(--tan);font-size:10px;letter-spacing:.14em;font-weight:900;text-transform:uppercase;margin-bottom:5px}
+  .day-title{font-family:Georgia,serif;font-size:clamp(27px,3vw,38px);line-height:1.08;font-weight:500;letter-spacing:-.03em;margin:0;color:var(--brown-deep)}
+  .day-subtitle{font-size:12px;color:var(--muted);margin-top:8px}
+  .day-completion{text-align:right;min-width:85px}
+  .day-completion strong{font-family:Georgia,serif;font-size:25px;font-weight:500;color:var(--brown)}
+  .day-completion span{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+  .day-progress{height:5px;background:#eee5d9;border-radius:99px;margin-top:8px;overflow:hidden}
+  .day-progress span{display:block;height:100%;background:var(--sage);width:0;transition:width .4s}
+  .day-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px;flex-wrap:wrap}
+  .day-arrows{display:flex;gap:7px}
+  .day-arrows button{border:1px solid var(--line);background:#fcf9f3;color:var(--brown);border-radius:10px;width:34px;height:33px;font-size:17px;transition:all .2s}
+  .day-arrows button:hover{background:var(--tan-soft);transform:translateY(-1px)}
+  .day-arrows button:disabled{opacity:.35;cursor:not-allowed;transform:none}
+  .control-hint{font-size:10px;color:var(--muted)}
+  .subject-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+  .subject-card{background:#fcf9f3;border:1px solid var(--line);border-radius:16px;overflow:hidden;animation:rise .4s both}
+  .subject-card:nth-child(2){animation-delay:.05s}.subject-card:nth-child(3){animation-delay:.1s}
+  .subject-head{display:flex;justify-content:space-between;align-items:center;padding:12px 13px;background:#f4eadc;border-bottom:1px solid var(--line)}
+  .subject-head h3{font-size:10px;text-transform:uppercase;letter-spacing:.13em;margin:0;color:var(--brown);font-weight:900}
+  .subject-head span{font-size:9px;color:#917d6b}
+  .topic{padding:13px 13px 10px;border-bottom:1px solid #eee5d9}
+  .topic:last-child{border-bottom:0}
+  .topic h4{font-size:12px;line-height:1.35;margin:0 0 9px;color:#473429;font-weight:800}
+  .topic small{font-size:10px;font-weight:600;color:#9a795d}
+  .task-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+  .task{display:flex;align-items:flex-start;gap:8px;font-size:11px;color:#625448;line-height:1.38;cursor:pointer;transition:color .2s}
+  .task input{appearance:none;flex:0 0 15px;width:15px;height:15px;border:1.5px solid #bca995;border-radius:4px;margin:0;margin-top:0px;background:#fffdf8;display:grid;place-items:center;cursor:pointer;transition:all .2s}
+  .task input:checked{background:var(--sage);border-color:var(--sage);animation:tickpop .22s ease}
+  .task input:checked:after{content:"✓";font-size:11px;color:white;font-weight:900;line-height:1}
+  .task.done{color:#a19589;text-decoration:line-through;text-decoration-color:#b6aa9d}
+  .no-match{font-size:11px;color:var(--muted);padding:15px}
+  .revision{margin-top:15px;border:1px solid #dfd0bd;background:linear-gradient(135deg,#f7efe4,#fbf7ef);border-radius:16px;overflow:hidden;animation:rise .35s .12s both}
+  .revision-head{padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #e8dccb}
+  .revision-head strong{font-family:Georgia,serif;font-size:17px;font-weight:500;color:var(--brown-deep)}
+  .revision-head span{font-size:10px;color:#94775f;background:#efe0cd;border-radius:99px;padding:5px 9px;white-space:nowrap}
+  .revision-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+  .revision-col{padding:12px 14px;border-right:1px solid #e8dccb}
+  .revision-col:last-child{border-right:0}
+  .revision-col h4{margin:0 0 8px;font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:#94775f}
+  .revision-col .task-list{gap:7px}
+  .revision-col .task{font-size:10px}
+  .empty-revision{font-size:11px;color:var(--muted);padding:13px}
+  .notes-panel{margin-top:17px;padding-top:15px;border-top:1px solid var(--line)}
+  .notes-label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+  .notes-label strong{font-family:Georgia,serif;font-size:17px;font-weight:500;color:var(--brown-deep)}
+  .notes-label span{font-size:10px;color:var(--muted)}
+  .notes{width:100%;min-height:66px;resize:vertical;border:1px solid var(--line);background:#fcf9f3;border-radius:12px;padding:11px 12px;outline:none;font-size:11px;color:var(--ink);transition:border .2s,box-shadow .2s}
+  .bottom-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+  .save-hint{font-size:10px;color:var(--muted)}
+  .bottom-actions{display:flex;gap:8px;align-items:center}
+  .empty-state{padding:45px 20px;text-align:center;color:var(--muted)}
+  .empty-state strong{display:block;color:var(--brown);font-family:Georgia,serif;font-size:24px;font-weight:500;margin-bottom:8px}
+  .timer-fab{position:fixed;right:22px;bottom:20px;z-index:20;border:0;background:var(--brown);color:#fff8ef;box-shadow:0 10px 25px rgba(67,45,31,.25);border-radius:99px;padding:12px 17px;font-weight:800;font-size:12px;display:flex;align-items:center;gap:9px;transition:transform .2s}
+  .timer-fab:hover{transform:translateY(-3px)}
+  .timer-dot{width:7px;height:7px;border-radius:50%;background:#d5b18e;box-shadow:0 0 0 4px rgba(213,177,142,.18)}
+  .timer-panel{position:fixed;right:22px;bottom:75px;width:260px;z-index:21;border:1px solid var(--line);background:var(--paper);border-radius:20px;box-shadow:0 18px 45px rgba(69,47,32,.2);padding:17px;display:none;animation:rise .2s both}
+  .timer-panel.open{display:block}
+  .timer-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:900}
+  .timer-close{border:0;background:transparent;color:var(--muted);font-size:18px}
+  .timer-mode{font-family:Georgia,serif;font-size:18px;color:var(--brown-deep);margin-top:10px}
+  .timer-display{font-family:Georgia,serif;font-size:48px;text-align:center;color:var(--brown);letter-spacing:.04em;margin:7px 0 12px;font-variant-numeric:tabular-nums}
+  .timer-actions{display:flex;gap:7px}.timer-actions .btn{flex:1}
+  .timer-presets{display:flex;gap:6px;margin-top:10px}.timer-presets button{flex:1;border:1px solid var(--line);background:#fcf9f3;color:var(--muted);border-radius:8px;padding:6px 4px;font-size:10px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#3e3026;color:#fff6eb;padding:10px 15px;border-radius:99px;font-size:11px;box-shadow:0 10px 25px rgba(0,0,0,.18);transition:.25s;z-index:40}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .confetti{position:fixed;inset:0;pointer-events:none;z-index:35;overflow:hidden}
+  .confetti i{position:absolute;top:-15px;width:7px;height:12px;border-radius:2px;animation:confettiFall 1.5s ease-in forwards}
+  @keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes tickpop{50%{transform:scale(1.25)}}
+  @keyframes confettiFall{to{transform:translateY(105vh) rotate(650deg);opacity:0}}
+  @media(max-width:1040px){.layout{grid-template-columns:255px minmax(0,1fr)}.subject-grid{grid-template-columns:1fr}.subject-card{display:block}.topic{padding:12px 14px}.task-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:15px}}
+  @media(max-width:760px){.shell{padding:16px 12px 100px}.topbar{margin-bottom:15px}.pill-note{display:none}.hero{border-radius:22px;margin-bottom:13px}.hero-inner{align-items:flex-start;flex-direction:column}.hero-date{text-align:left}.hero-date strong{font-size:22px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:13px}.stat{padding:13px}.stat-value{font-size:24px}.layout{grid-template-columns:1fr;gap:12px}.sidebar{position:static;padding:13px}.day-grid{grid-template-columns:repeat(7,minmax(0,1fr));max-height:none;overflow:visible}.day-btn{aspect-ratio:1.35}.main-card{padding:15px;min-height:500px}.subject-grid{grid-template-columns:1fr}.task-list{grid-template-columns:1fr}.revision-grid{grid-template-columns:1fr}.revision-col{border-right:0;border-bottom:1px solid #e8dccb}.revision-col:last-child{border-bottom:0}.day-heading{gap:8px}.control-hint{display:none}.timer-fab{right:13px;bottom:13px}.timer-panel{right:13px;bottom:68px}}
+  @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  @media print{body{background:white}.shell{max-width:none;padding:0}.topbar,.stats,.sidebar,.day-controls,.bottom-row,.timer-fab,.timer-panel,.notes-panel,.top-actions{display:none!important}.hero{background:#fff!important;color:#30251e!important;box-shadow:none;border:1px solid #ddd;padding:15px;margin-bottom:10px}.hero p,.eyebrow,.hero-date,.hero-date strong,.hero-date span{color:#30251e!important}h1{font-size:28px}.layout{display:block}.main-card{box-shadow:none;border:0;padding:0}.subject-grid{grid-template-columns:repeat(3,1fr)}.task{break-inside:avoid}.revision{break-inside:avoid}.subject-card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">J</div><span>JEE Main · Revision Companion</span></div>
+    <div class="top-actions">
+      <span class="pill-note">A little progress, every single day.</span>
+      <button class="btn ghost" id="exportBtn" type="button">Export progress ↓</button>
+      <button class="btn ghost" id="importBtn" type="button">Import ↑</button>
+      <input type="file" id="importFile" accept="application/json" hidden />
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">The 42-day revision plan</div>
+        <h1>One day at a time.</h1>
+        <p>Your JEE Main checklist, without the printouts. Tick off topics as you go, keep an eye on revision loops, and let the progress add up. Your checkmarks and notes stay saved in your own browser and are never uploaded.</p>
+      </div>
+      <div class="hero-date"><strong>05 Dec — 15 Jan</strong><span>2026 · 2027 &nbsp; / &nbsp; 42 days</span></div>
+    </div>
+  </section>
+
+  <details class="method-note" style="background:rgba(255,253,248,.78);border:1px solid var(--line);border-radius:15px;padding:11px 15px;margin:-7px 0 18px;color:var(--muted);font-size:11px">
+    <summary style="cursor:pointer;color:var(--brown);font-weight:800;letter-spacing:.02em">The revision rhythm behind this plan</summary>
+    <p style="margin:9px 0 2px;line-height:1.65">Bring each chapter back about <strong>1, 4 and 10 days</strong> after finishing it: Rev 1 ≈25 min, Rev 2 ≈15 min and Rev 3 ≈10 min. The plan adds two more passes in the final rounds. The source checklist caps revision at about 1.5 hours per day (45 minutes on QFT days). Revise from notes and previously missed questions—not the entire chapter.</p>
+  </details>
+
+  <section class="stats" aria-label="Overall progress">
+    <div class="stat">
+      <div class="stat-label">Overall progress</div><div class="stat-value" id="overallPercent">0%</div>
+      <div class="progress-track"><div class="progress-fill" id="overallBar"></div></div>
+      <div class="stat-sub" id="overallDetail">0 of 0 checklist items completed</div>
+    </div>
+    <div class="stat"><div class="stat-label">Days completed</div><div class="stat-value" id="daysDone">0 / 42</div><div class="stat-sub">Every box in a day ticked</div></div>
+    <div class="stat"><div class="stat-label">Topics checked</div><div class="stat-value" id="topicsDone">0</div><div class="stat-sub">Study + revision tasks</div></div>
+    <div class="stat"><div class="stat-label">Today's plan</div><div class="stat-value" id="todayLabel">Day 01</div><div class="stat-sub" id="todaySub">Jump to the current date</div></div>
+  </section>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="side-head"><h2>Study calendar</h2><span class="tiny-count">42 DAYS</span></div>
+      <div class="search-wrap"><span class="search-icon">⌕</span><input type="search" id="searchInput" placeholder="Find a chapter or topic…" aria-label="Search topics" /></div>
+      <div class="filters">
+        <select class="select" id="subjectFilter" aria-label="Filter by subject"><option value="all">All subjects</option><option value="Physics">Physics</option><option value="Chemistry">Chemistry</option><option value="Mathematics">Mathematics</option></select>
+        <select class="select" id="viewFilter" aria-label="Filter days"><option value="all">All days</option><option value="incomplete">In progress</option><option value="complete">Completed</option></select>
+        <label class="pending-toggle"><input type="checkbox" id="pendingOnly" /> Show only unchecked tasks</label>
+      </div>
+      <div class="day-grid" id="dayGrid" aria-label="Choose a study day"></div>
+      <div class="side-foot"><span><i class="legend-dot"></i>Day completed</span><span id="visibleDays">42 days shown</span></div>
+    </aside>
+
+    <main class="main-card" id="mainCard" aria-live="polite"></main>
+  </div>
+</div>
+
+<button class="timer-fab" id="timerFab" type="button"><i class="timer-dot"></i> Focus timer</button>
+<div class="timer-panel" id="timerPanel" aria-label="Focus timer">
+  <div class="timer-top"><span>Study sprint</span><button class="timer-close" id="timerClose" aria-label="Close timer">×</button></div>
+  <div class="timer-mode" id="timerMode">Focus session</div>
+  <div class="timer-display" id="timerDisplay">25:00</div>
+  <div class="timer-actions"><button class="btn primary" id="timerStart">Start</button><button class="btn" id="timerReset">Reset</button></div>
+  <div class="timer-presets"><button data-minutes="25" data-mode="Focus session">25 min focus</button><button data-minutes="5" data-mode="Short break">5 min break</button><button data-minutes="50" data-mode="Deep work">50 min deep</button></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="confetti" id="confetti"></div>
+
+<script>
+const days = [
+{n:1,date:'2026-12-05',hours:7.5,subjects:{
+Physics:[{title:'Electrostatics (1/2)',items:['Electric Potential & Potential Energy','Electric Field & Electric Field Lines','Electric Dipole']}],
+Chemistry:[{title:'Coordination Compounds (1/3)',items:['Magnetic Properties of Coordination Compounds','Crystal Field Theory — Octahedral: Electronic Configuration & CFSE']}],
+Mathematics:[{title:'Vector Algebra & 3D Geometry (1/3)',items:['Point, Projection & Reflection with a Line','Dot Product']}] }},
+{n:2,date:'2026-12-06',hours:8,subjects:{
+Physics:[{title:'QFT · Full mock test',items:['Take the QFT (3 hours, full syllabus)']},{title:'Electrostatics (2/2)',items:["Electric Flux & Gauss's Law","Electric Charge & Coulomb's Law"]}],
+Chemistry:[{title:'QFT · Review',items:['Check it: mark wrong or guessed questions']},{title:'Coordination Compounds (2/3)',items:["Fundamental Terminology & Werner's Theory",'Valence Bond Theory — Geometry & Hybridisation']}],
+Mathematics:[{title:'QFT · Score analysis',items:['Note the 3 chapters that cost the most marks']},{title:'Vector Algebra & 3D Geometry (2/3)',items:['Shortest Distance & Common Perpendicular','Relations Between Lines in Space']}] }},
+{n:3,date:'2026-12-07',hours:8,subjects:{
+Physics:[{title:'Current Electricity & Capacitance (1/3)',items:['Resistor Networks','Galvanometer, Ammeter & Voltmeter','Resistance & Resistivity']}],
+Chemistry:[{title:'Coordination Compounds (3/3)',items:['Colour & Electronic Transitions']},{title:'GOC & Isomerism (1/4)',items:['Organic Structures & Classification','IUPAC Nomenclature']}],
+Mathematics:[{title:'Vector Algebra & 3D Geometry (3/3)',items:['Vector Equations & Identities','Lines in Space: Equations & Construction']}]},revision:{minutes:25,Physics:['Electrostatics · Rev 1']}},
+{n:4,date:'2026-12-08',hours:8.5,subjects:{
+Physics:[{title:'Current Electricity & Capacitance (2/3)',items:['Dielectrics & Polarization','Electrical Power, Heating & Appliances']}],
+Chemistry:[{title:'GOC & Isomerism (2/4)',items:['Bond Fission & Reaction Intermediates','Acidity & Basicity']}],
+Mathematics:[{title:'Matrices & Determinants (1/3)',items:['System of Linear Equations']}]},revision:{minutes:50,Chemistry:['Coordination Compounds · Rev 1'],Mathematics:['Vector Algebra & 3D Geometry · Rev 1']}},
+{n:5,date:'2026-12-09',hours:7.5,subjects:{
+Physics:[{title:'Current Electricity & Capacitance (3/3)',items:['RC Circuits','Cells, EMF & Internal Resistance']},{title:'Units, Dimensions, Errors & Experimental Physics (1/2)',items:['Dimensions & Dimensional Analysis','Errors & Uncertainty']}],
+Chemistry:[{title:'GOC & Isomerism (3/4)',items:['Electronic Effects & Conjugation']}],
+Mathematics:[{title:'Matrices & Determinants (2/3)',items:['Adjoint of a Matrix']}] }},
+{n:6,date:'2026-12-10',hours:8,subjects:{
+Physics:[{title:'Units, Dimensions, Errors & Experimental Physics (2/2)',items:['Direct Measurement Instruments']}],
+Chemistry:[{title:'GOC & Isomerism (4/4)',items:['Isomer Enumeration & Counting']},{title:'d & f Block Elements (1/2)',items:['First Transition Series — Atomic & Physical Property Trends','Magnetic Properties of Free-d Block Atoms & Ions','Manganese(VI/VII) — Manganate & Permanganate']}],
+Mathematics:[{title:'Matrices & Determinants (3/3)',items:['Matrix Powers, Polynomials & Cayley–Hamilton']},{title:'Sequences & Series (1/2)',items:['Arithmetic Progression']}]},revision:{minutes:40,Physics:['Current Electricity & Capacitance · Rev 1','Electrostatics · Rev 2']}},
+{n:7,date:'2026-12-11',hours:9,subjects:{
+Physics:[{title:'Ray Optics (1/2)',items:['Thin Lenses','Prism & Dispersion','Lens Combinations & Optical Systems']}],
+Chemistry:[{title:'d & f Block Elements (2/2)',items:['Oxidation States — Compound & Redox Consequences','Chromium(VI) — Chromate & Dichromate']}],
+Mathematics:[{title:'Sequences & Series (2/2)',items:['Geometric Progression']},{title:'Functions (1/2)',items:['Types of Functions & Mapping','Functional Equations']}]},revision:{minutes:90,Physics:['Units, Dimensions, Errors & Experimental Physics · Rev 1'],Chemistry:['GOC & Isomerism · Rev 1','Coordination Compounds · Rev 2'],Mathematics:['Matrices & Determinants · Rev 1']}},
+{n:8,date:'2026-12-12',hours:8.5,subjects:{
+Physics:[{title:'Ray Optics (2/2)',items:['Spherical Mirrors','Refraction at Plane Surfaces']}],
+Chemistry:[{title:'Hydrocarbons (1/2)',items:['Aromatic Hydrocarbons — Electrophilic Aromatic Substitution','Alkenes — Electrophilic Addition']}],
+Mathematics:[{title:'Functions (2/2)',items:['Domain of Functions']}]},revision:{minutes:65,Chemistry:['d & f Block Elements · Rev 1'],Mathematics:['Vector Algebra & 3D Geometry · Rev 2','Sequences & Series · Rev 1']}},
+{n:9,date:'2026-12-13',hours:8.5,subjects:{
+Physics:[{title:'QFT · Full mock test',items:['Take the QFT (3 hours, full syllabus)']},{title:'Modern Physics (Dual Nature, Atoms, Nuclei) (1/3)',items:['Photoelectric Effect','Bohr Model of Hydrogen-like Atoms']}],
+Chemistry:[{title:'QFT · Review',items:['Check it: mark wrong or guessed questions']},{title:'Hydrocarbons (2/2)',items:['Alkanes & Cycloalkanes — Radical, Thermal & Ring Reactions','Alkenes — Oxidation & Cleavage']}],
+Mathematics:[{title:'QFT · Score analysis',items:['Note the 3 chapters that cost the most marks']},{title:'Integration (1/3)',items:['Evaluation of Definite Integrals']}]},revision:{minutes:40,Physics:['Ray Optics · Rev 1','Current Electricity & Capacitance · Rev 2']}},
+{n:10,date:'2026-12-14',hours:9,subjects:{
+Physics:[{title:'Modern Physics (Dual Nature, Atoms, Nuclei) (2/3)',items:['Matter Waves & de Broglie Relation','Hydrogen Spectrum & Energy-Level Transitions']}],
+Chemistry:[{title:'Chemical Kinetics',items:['Integrated Rate Laws','Arrhenius Equation & Activation Energy']}],
+Mathematics:[{title:'Integration (2/3)',items:['Properties of Definite Integrals']}]},revision:{minutes:80,Physics:['Units, Dimensions, Errors & Experimental Physics · Rev 2'],Mathematics:['Functions · Rev 1']}},
+{n:11,date:'2026-12-15',hours:8.5,subjects:{
+Physics:[{title:'Modern Physics (Dual Nature, Atoms, Nuclei) (3/3)',items:['Mass Defect, Binding Energy & Stability','Nuclear Reactions, Fission & Fusion']}],
+Chemistry:[{title:'Structure of Atom',items:['Hydrogen Spectrum & Electronic Transitions',"Bohr's Model & Hydrogen-like Species",'Electromagnetic Radiation & Quantum Theory','Dual Nature & Uncertainty','Electronic Configuration — Rules & Filling']}],
+Mathematics:[{title:'Integration (3/3)',items:['Integration by Substitution']},{title:'Differential Equations (1/2)',items:['Linear Differential Equations']}]},revision:{minutes:70,Chemistry:['Chemical Kinetics · Rev 1','d & f Block Elements · Rev 2'],Mathematics:['Matrices & Determinants · Rev 2','Sequences & Series · Rev 2']}},
+{n:12,date:'2026-12-16',hours:9,subjects:{
+Physics:[{title:'Semiconductors',items:['Digital Electronics & Logic Gates','p–n Junction Diode']}],
+Chemistry:[{title:'Chemical Bonding & Periodicity (1/3)',items:['Hybridisation Determination & Correlation','Bond Polarity & Dipole Moment']}],
+Mathematics:[{title:'Differential Equations (2/2)',items:['Variable-Separable Equations']},{title:'Area Under Curves (1/2)',items:['Area involving Special Curves & Functions']}]},revision:{minutes:90,Physics:['Modern Physics (Dual Nature, Atoms, Nuclei) · Rev 1','Ray Optics · Rev 2'],Chemistry:['Structure of Atom · Rev 1'],Mathematics:['Integration · Rev 1']}},
+{n:13,date:'2026-12-17',hours:8.5,subjects:{
+Physics:[{title:'QFT · Full mock test',items:['Take the QFT (3 hours, full syllabus)']},{title:'Wave Optics & EM Waves (1/2)',items:["Young's Double-Slit Experiment",'Energy, Momentum & Radiation Pressure','Diffraction of Light','Propagation of Electromagnetic Waves']}],
+Chemistry:[{title:'QFT · Review',items:['Check it: mark wrong or guessed questions']},{title:'Chemical Bonding & Periodicity (2/3)',items:['Lone-Pair-Modified & Derived Molecular Shapes','Ionisation Enthalpy — Anomalies & Applications']}],
+Mathematics:[{title:'QFT · Score analysis',items:['Note the 3 chapters that cost the most marks']},{title:'Area Under Curves (2/2)',items:['Area using Integration']}]},revision:{minutes:40,Physics:['Electrostatics · Rev 3'],Chemistry:['Hydrocarbons · Rev 2'],Mathematics:['Functions · Rev 2']}},
+{n:14,date:'2026-12-18',hours:9,subjects:{
+Physics:[{title:'Wave Optics & EM Waves (2/2)',items:['Generation & Nature of Electromagnetic Waves',"Maxwell's Ideas & Displacement Current",'Polarisation of Light']}],
+Chemistry:[{title:'Chemical Bonding & Periodicity (3/3)',items:['Bond Formation, Lewis Structures & Octet Rule','Ionisation Enthalpy — Fundamentals & Trends']},{title:'Thermodynamics (1/2)',items:['First Law, Heat & Work','Gibbs Free Energy & Spontaneity']}],
+Mathematics:[{title:'Permutation & Combination',items:['Linear Permutations & Word/Number Formation','Combinations & Selections','Geometric, Graph & Path Counting','Identical Object Distribution & Integer Solutions','Constrained Linear Arrangements']}]},revision:{minutes:85,Physics:['Semiconductors · Rev 1'],Chemistry:['Coordination Compounds · Rev 3','Chemical Kinetics · Rev 2'],Mathematics:['Differential Equations · Rev 1','Vector Algebra & 3D Geometry · Rev 3']}},
+{n:15,date:'2026-12-19',hours:9,subjects:{
+Physics:[{title:'Heat & Thermodynamics (1/3)',items:['Thermodynamic Processes','Ideal Gas Laws & Equation of State','Specific Heats of Gases']}],
+Chemistry:[{title:'Thermodynamics (2/2)',items:['Bond Enthalpy & Lattice Energetics','Heat Capacity & Calorimetry']},{title:'Electrochemistry & Solutions (1/4)',items:['Nernst Equation','Conductance']}],
+Mathematics:[{title:'Probability',items:['Classical & Combinatorial Probability',"Total Probability & Bayes' Theorem"]}]},revision:{minutes:90,Physics:['Wave Optics & EM Waves · Rev 1','Modern Physics (Dual Nature, Atoms, Nuclei) · Rev 2'],Chemistry:['Chemical Bonding & Periodicity · Rev 1'],Mathematics:['Area Under Curves · Rev 1']}},
+{n:16,date:'2026-12-20',hours:8.5,subjects:{
+Physics:[{title:'QFT · Full mock test',items:['Take the QFT (3 hours, full syllabus)']},{title:'Heat & Thermodynamics (2/3)',items:['First Law of Thermodynamics','P–V Diagrams & Cyclic Processes']}],
+Chemistry:[{title:'QFT · Review',items:['Check it: mark wrong or guessed questions']},{title:'Electrochemistry & Solutions (2/4)',items:['Colligative Properties',"Vapour Pressure & Raoult's Law"]}],
+Mathematics:[{title:'QFT · Score analysis',items:['Note the 3 chapters that cost the most marks']},{title:'Quadratic Equations (1/2)',items:['Roots & Coefficients']}]},revision:{minutes:40,Chemistry:['Structure of Atom · Rev 2'],Mathematics:['Permutation & Combination · Rev 1']}},
+{n:17,date:'2026-12-21',hours:9,subjects:{
+Physics:[{title:'Heat & Thermodynamics (3/3)',items:['Kinetic Theory & Gas Pressure','Change of State & Latent Heat']}],
+Chemistry:[{title:'Electrochemistry & Solutions (3/4)',items:['Abnormal Molar Mass & van\'t Hoff Factor','Osmosis & Osmotic Pressure']}],
+Mathematics:[{title:'Quadratic Equations (2/2)',items:['Equations Reducible to Quadratic']},{title:'Binomial Theorem (1/2)',items:['Terms & Coefficients in Binomial Expansion']}]},revision:{minutes:90,Physics:['Current Electricity & Capacitance · Rev 3','Semiconductors · Rev 2'],Chemistry:['Thermodynamics · Rev 1'],Mathematics:['Integration · Rev 2','Probability · Rev 1']}},
+{n:18,date:'2026-12-22',hours:8.5,subjects:{
+Physics:[{title:'Rotational Motion (1/2)',items:['Moment of Inertia','Angular Momentum']}],
+Chemistry:[{title:'Electrochemistry & Solutions (4/4)',items:["Faraday's Laws & Electrode Potentials",'Standard Electrode Potentials']}],
+Mathematics:[{title:'Binomial Theorem (2/2)',items:['Finish pending topics']},{title:'Complex Numbers (1/2)',items:['Locus & Regions in the Complex Plane','Complex Equations','Maximum–Minimum in the Complex Plane']}]},revision:{minutes:60,Physics:['Units, Dimensions, Errors & Experimental Physics · Rev 3'],Chemistry:['GOC & Isomerism · Rev 3'],Mathematics:['Differential Equations · Rev 2','Matrices & Determinants · Rev 2','Area Under Curves · Rev 2']}},
+{n:19,date:'2026-12-23',hours:9,subjects:{
+Physics:[{title:'Rotational Motion (2/2)',items:['Fixed-Axis Rotational Dynamics']},{title:'Mechanical Properties of Fluids & Solids (1/3)',items:['Surface Tension & Surface Energy','Elastic Moduli']}],
+Chemistry:[{title:'Mole Concept & Redox (1/2)',items:['Core Stoichiometric Calculations','Concentration Terms']}],
+Mathematics:[{title:'Complex Numbers (2/2)',items:['Roots of Unity','Conjugate, Modulus & Argument']},{title:'Straight Lines & Circles (1/4)',items:['Distance, Projection and Reflection']}]},revision:{minutes:85,Physics:['Heat & Thermodynamics · Rev 1','Wave Optics & EM Waves · Rev 2'],Chemistry:['d & f Block Elements · Rev 3'],Mathematics:['Sequences & Series · Rev 3','Quadratic Equations · Rev 1']}},
+{n:20,date:'2026-12-24',hours:8.5,subjects:{
+Physics:[{title:'QFT · Full mock test',items:['Take the QFT (3 hours, full syllabus)']},{title:'Mechanical Properties of Fluids & Solids (2/3)',items:['Viscosity & Real Fluid Flow',"Bernoulli's Equation"]}],
+Chemistry:[{title:'QFT · Review',items:['Check it: mark wrong or guessed questions']},{title:'Mole Concept & Redox (2/2)',items:['Mole Concept & Molar Mass','Chemical Composition & Formula Determination']}],
+Mathematics:[{title:'QFT · Score analysis',items:['Note the 3 chapters that cost the most marks']},{title:'Straight Lines & Circles (2/4)',items:['Equations and Representations of a Circle']}]},revision:{minutes:40,Physics:['Ray Optics · Rev 3'],Chemistry:['Chemical Bonding & Periodicity · Rev 2'],Mathematics:['Permutation & Combination · Rev 2']}},
+{n:21,date:'2026-12-25',hours:9,subjects:{
+Physics:[{title:'Mechanical Properties of Fluids & Solids (3/3)',items:['Extension of Wires & Rods']},{title:'Magnetic Effects of Current & Magnetic Properties (1/2)',items:['Force on Charges in Electric and Magnetic Fields','Biot–Savart Law & Magnetic Field of Currents']}],
+Chemistry:[{title:'Amines',items:['Preparation of Amines','Aromatic Amines — Characteristic Ring Reactions & Protection','Diazonium Salts — Coupling & Synthetic Applications','Identification & Distinction of Amines','Diazonium Salts — Replacement Reactions']}],
+Mathematics:[{title:'Straight Lines & Circles (3/4)',items:['Coordinate Geometry of Triangle Centres']}]},revision:{minutes:90,Chemistry:['Electrochemistry & Solutions · Rev 1','Thermodynamics · Rev 2'],Mathematics:['Functions · Rev 3','Binomial Theorem · Rev 1','Probability · Rev 2']}},
+{n:22,date:'2026-12-26',hours:9,subjects:{
+Physics:[{title:'Magnetic Effects of Current & Magnetic Properties (2/2)',items:["Ampere's Circuital Law & Symmetric Fields",'Bar Magnets & Magnetic Dipoles']}],
+Chemistry:[{title:'Practical Organic Chemistry',items:['Quantitative Elemental Analysis','Purification & Separation Techniques']},{title:'Biomolecules',items:['Proteins — Peptide Bond, Structure & Denaturation','Amino Acids — Structure & Acid-Base Behaviour','Nucleic Acids — Components & Structure','Carbohydrates — Classification & Reducing Behaviour','Monosaccharides — Cyclic Structure, Anomers & Reactions']}],
+Mathematics:[{title:'Straight Lines & Circles (4/4)',items:['Line-Circle Intersection and Chords']},{title:'Conic Sections (1/4)',items:['Standard Equation and Geometric Elements of a Hyperbola']}]},revision:{minutes:85,Physics:['Rotational Motion · Rev 1','Heat & Thermodynamics · Rev 2'],Chemistry:['Hydrocarbons · Rev 3','Chemical Kinetics · Rev 3'],Mathematics:['Complex Numbers · Rev 1']}},
+{n:23,date:'2026-12-27',hours:8.5,subjects:{
+Physics:[{title:'QFT · Full mock test',items:['Take the QFT (3 hours, full syllabus)']},{title:'EMI & Alternating Current (1/2)',items:['Motional EMF',"Magnetic Flux, Faraday's Law & Lenz's Law",'AC Power & Power Factor']}],
+Chemistry:[{title:'QFT · Review',items:['Check it: mark wrong or guessed questions']},{title:'Aldehydes, Ketones & Carboxylic Acids (1/3)',items:['Distinction Tests & Qualitative Identification','Alpha-Carbon, Enolate & Aldol Chemistry']}],
+Mathematics:[{title:'QFT · Score analysis',items:['Note the 3 chapters that cost the most marks']},{title:'Conic Sections (2/4)',items:['Standard Equation and Geometric Elements of an Ellipse']}]},revision:{minutes:40,Chemistry:['Mole Concept & Redox · Rev 1'],Mathematics:['Quadratic Equations · Rev 2']}},
+{n:24,date:'2026-12-28',hours:9,subjects:{
+Physics:[{title:'EMI & Alternating Current (2/2)',items:['Series AC Circuits','Self Inductance & LR Circuits','Series Resonance']}],
+Chemistry:[{title:'Aldehydes, Ketones & Carboxylic Acids (2/3)',items:['Nucleophilic Addition & Condensation Reactions']}],
+Mathematics:[{title:'Conic Sections (3/4)',items:['Focal Chords and Focal Properties']}]},revision:{minutes:80,Physics:['Modern Physics (Dual Nature, Atoms, Nuclei) · Rev 3','Mechanical Properties of Fluids & Solids · Rev 1'],Chemistry:['Structure of Atom · Rev 3','Amines · Rev 1'],Mathematics:['Integration · Rev 3']}},
+{n:25,date:'2026-12-29',hours:9,subjects:{
+Physics:[{title:'Kinematics, Laws of Motion & Circular Motion (1/3)',items:['Projectile Motion','Friction','Uniform & Uniformly Accelerated Motion']}],
+Chemistry:[{title:'Aldehydes, Ketones & Carboxylic Acids (3/3)',items:['Reduction & Deoxygenation']},{title:'Haloalkanes, Alcohols, Phenols & Ethers (1/3)',items:['Phenols — Named & Functional-Group Reactions','Nucleophilic Substitution — Product Mapping']}],
+Mathematics:[{title:'Conic Sections (4/4)',items:['Line–Parabola Intersection and Chords']},{title:'LCD & AOD (1/4)',items:['Maxima & Minima','Continuity at a Point']}]},revision:{minutes:75,Physics:['Semiconductors · Rev 3','Magnetic Effects of Current & Magnetic Properties · Rev 1'],Chemistry:['Electrochemistry & Solutions · Rev 2'],Mathematics:['Binomial Theorem · Rev 2','Differential Equations · Rev 3']}},
+{n:26,date:'2026-12-30',hours:9,subjects:{
+Physics:[{title:'Kinematics, Laws of Motion & Circular Motion (2/3)',items:['Vertical Circular Motion','Variable Acceleration','Connected Bodies & Pulley Systems']}],
+Chemistry:[{title:'Haloalkanes, Alcohols, Phenols & Ethers (2/3)',items:['Distinction Tests & Qualitative Identification','SN1 Mechanism']}],
+Mathematics:[{title:'LCD & AOD (2/4)',items:['Increasing & Decreasing Functions']}]},revision:{minutes:90,Physics:['Rotational Motion · Rev 2'],Chemistry:['Practical Organic Chemistry · Rev 1','Biomolecules · Rev 1'],Mathematics:['Straight Lines & Circles · Rev 1']}},
+{n:27,date:'2026-12-31',hours:8.5,subjects:{
+Physics:[{title:'QFT · Full mock test',items:['Take the QFT (3 hours, full syllabus)']},{title:'Kinematics, Laws of Motion & Circular Motion (3/3)',items:['Circular Motion Kinematics','Two-Dimensional Kinematics']}],
+Chemistry:[{title:'QFT · Review',items:['Check it: mark wrong or guessed questions']},{title:'Haloalkanes, Alcohols, Phenols & Ethers (3/3)',items:['SN1 vs SN2 — Mechanism Selection']}],
+Mathematics:[{title:'QFT · Score analysis',items:['Note the 3 chapters that cost the most marks']},{title:'LCD & AOD (3/4)',items:['Limits & Existence']}]},revision:{minutes:40,Chemistry:['Mole Concept & Redox · Rev 2'],Mathematics:['Complex Numbers · Rev 2','Area Under Curves · Rev 3']}},
+{n:28,date:'2027-01-01',hours:8.5,subjects:{
+Physics:[{title:'Work, Energy, Power & Collisions (1/2)',items:['Work Done by a Force','Kinetic & Potential Energy']}],
+Chemistry:[{title:'Chemical & Ionic Equilibrium (1/2)',items:['Equilibrium Composition','Solubility Equilibrium','Reaction Quotient & Gibbs Energy']}],
+Mathematics:[{title:'LCD & AOD (4/4)',items:['Advanced Limit Methods']},{title:'Trigonometry & ITF (1/3)',items:['Compound, Multiple & Submultiple Angles']}]},revision:{minutes:70,Physics:['Wave Optics & EM Waves · Rev 3','EMI & Alternating Current · Rev 1','Mechanical Properties of Fluids & Solids · Rev 2'],Chemistry:['Chemical Bonding & Periodicity · Rev 3'],Mathematics:['Permutation & Combination · Rev 3']}},
+{n:29,date:'2027-01-02',hours:9,subjects:{
+Physics:[{title:'Work, Energy, Power & Collisions (2/2)',items:['Work-Energy Theorem','Conservative Forces & Potential Energy']},{title:'Gravitation',items:['Satellites & Circular Orbits','Escape & Launch','Acceleration Due to Gravity']}],
+Chemistry:[{title:'Chemical & Ionic Equilibrium (2/2)',items:['Equilibrium Constant Types & Interconversion','Acid-Base pH Calculations']}],
+Mathematics:[{title:'Trigonometry & ITF (2/3)',items:['Equations, Inequalities & Solution Counts']}]},revision:{minutes:85,Chemistry:['Amines · Rev 2','Thermodynamics · Rev 3','Aldehydes, Ketones & Carboxylic Acids · Rev 1'],Mathematics:['Probability · Rev 3','Conic Sections · Rev 1']}},
+{n:30,date:'2027-01-03',hours:8.5,subjects:{
+Physics:[{title:'QFT · Full mock test',items:['Take the QFT (3 hours, full syllabus)']},{title:'SHM & Waves (1/2)',items:['Phase, Kinematics & Graphs','Organ Pipes & Resonance Columns','Simple Pendulum']}],
+Chemistry:[{title:'QFT · Review',items:['Check it: mark wrong or guessed questions']},{title:'Practical Chemistry',items:['Cation Analysis & Confirmatory Tests','Anion Analysis & Confirmatory Tests']}],
+Mathematics:[{title:'QFT · Score analysis',items:['Note the 3 chapters that cost the most marks']},{title:'Trigonometry & ITF (3/3)',items:['Trigonometric Sums, Series & Products']}]},revision:{minutes:45,Physics:['Magnetic Effects of Current & Magnetic Properties · Rev 2'],Chemistry:['Practical Organic Chemistry · Rev 2','Biomolecules · Rev 2']}},
+{n:31,date:'2027-01-04',hours:9,subjects:{
+Physics:[{title:'SHM & Waves (2/2)',items:['Speed of Mechanical Waves','Wave Motion & Progressive Waves']}],
+Chemistry:[{title:'p-Block Elements',items:['Group 13 — General Physical Properties & Periodic Trends','Group 15 — Hydride Trends','Group 14 — General Chemical Properties & Group Trends']}],
+Mathematics:[{title:'Basic Maths, Relations & Statistics',items:['Measures of Dispersion','Properties of Relations','Equivalence Relations & Partitions']}]},revision:{minutes:85,Physics:['Heat & Thermodynamics · Rev 3','Kinematics, Laws of Motion & Circular Motion · Rev 1'],Chemistry:['Haloalkanes, Alcohols, Phenols & Ethers · Rev 1'],Mathematics:['Straight Lines & Circles · Rev 2','Quadratic Equations · Rev 3']}},
+{n:32,date:'2027-01-05',hours:7.5,subjects:{
+Physics:[{title:'Round 1',items:['SHM & Waves','Electrostatics','Current Electricity & Capacitance']}],
+Chemistry:[{title:'Round 1',items:['Practical Chemistry','p-Block Elements','Coordination Compounds','GOC & Isomerism']}],
+Mathematics:[{title:'Round 1',items:['Trigonometry & ITF','Basic Maths, Relations & Statistics','Vector Algebra & 3D Geometry','Matrices & Determinants']}]},revision:{minutes:75,Physics:['Work, Energy, Power & Collisions · Rev 1','Gravitation · Rev 1'],Mathematics:['LCD & AOD · Rev 1']}},
+{n:33,date:'2027-01-06',hours:8,subjects:{
+Physics:[{title:'QFT · Full mock test',items:['Take the QFT (3 hours, full syllabus)']},{title:'Round 1',items:['Units, Dimensions, Errors & Experimental Physics','Ray Optics']}],
+Chemistry:[{title:'QFT · Review',items:['Check it: mark wrong or guessed questions']},{title:'Round 1',items:['d & f Block Elements','Hydrocarbons']}],
+Mathematics:[{title:'QFT · Score analysis',items:['Note the 3 chapters that cost the most marks']},{title:'Round 1',items:['Sequences & Series','Functions']}]},revision:{minutes:25,Chemistry:['Chemical & Ionic Equilibrium · Rev 1']}},
+{n:34,date:'2027-01-07',hours:6.5,subjects:{
+Physics:[{title:'Round 1',items:['Modern Physics (Dual Nature, Atoms, Nuclei)','Semiconductors','Rotational Motion']}],
+Chemistry:[{title:'Round 1',items:['Chemical Kinetics','Structure of Atom','Electrochemistry & Solutions','Mole Concept & Redox']}],
+Mathematics:[{title:'Round 1',items:['Integration','Differential Equations','Binomial Theorem','Area Under Curves']}] }},
+{n:35,date:'2027-01-08',hours:7.5,subjects:{
+Physics:[{title:'QFT · Full mock test',items:['Take the QFT (3 hours, full syllabus)']},{title:'Round 1',items:['Wave Optics & EM Waves','Mechanical Properties of Fluids & Solids','EMI & Alternating Current']}],
+Chemistry:[{title:'QFT · Review',items:['Check it: mark wrong or guessed questions']},{title:'Round 1',items:['Chemical Bonding & Periodicity']}],
+Mathematics:[{title:'QFT · Score analysis',items:['Note the 3 chapters that cost the most marks']},{title:'Round 1',items:['Complex Numbers','Permutation & Combination']}] }},
+{n:36,date:'2027-01-09',hours:6.5,subjects:{
+Physics:[{title:'Round 1',items:['Magnetic Effects of Current & Magnetic Properties','Heat & Thermodynamics','Kinematics, Laws of Motion & Circular Motion']}],
+Chemistry:[{title:'Round 1',items:['Thermodynamics','Amines','Aldehydes, Ketones & Carboxylic Acids','Practical Organic Chemistry','Biomolecules']}],
+Mathematics:[{title:'Round 1',items:['Probability','Conic Sections','Quadratic Equations']}] }},
+{n:37,date:'2027-01-10',hours:7.5,subjects:{
+Physics:[{title:'QFT · Full mock test',items:['Take the QFT (3 hours, full syllabus)']},{title:'Round 1',items:['Work, Energy, Power & Collisions','Gravitation']}],
+Chemistry:[{title:'QFT · Review',items:['Check it: mark wrong or guessed questions']},{title:'Round 1',items:['Haloalkanes, Alcohols, Phenols & Ethers','Chemical & Ionic Equilibrium']}],
+Mathematics:[{title:'QFT · Score analysis',items:['Note the 3 chapters that cost the most marks']},{title:'Round 1',items:['Straight Lines & Circles','LCD & AOD']}] }},
+{n:38,date:'2027-01-11',hours:5,subjects:{
+Physics:[{title:'Round 2',items:['Electrostatics','Current Electricity & Capacitance','Units, Dimensions, Errors & Experimental Physics']}],
+Chemistry:[{title:'Round 2',items:['Coordination Compounds','GOC & Isomerism','d & f Block Elements']}],
+Mathematics:[{title:'Round 2',items:['Vector Algebra & 3D Geometry','Matrices & Determinants','Sequences & Series']}] }},
+{n:39,date:'2027-01-12',hours:7,subjects:{
+Physics:[{title:'QFT · Full mock test',items:['Take the QFT (3 hours, full syllabus)']},{title:'Round 2',items:['Ray Optics','Modern Physics (Dual Nature, Atoms, Nuclei)']}],
+Chemistry:[{title:'QFT · Review',items:['Check it: mark wrong or guessed questions']},{title:'Round 2',items:['Hydrocarbons','Chemical Kinetics']}],
+Mathematics:[{title:'QFT · Score analysis',items:['Note the 3 chapters that cost the most marks']},{title:'Round 2',items:['Functions']}] }},
+{n:40,date:'2027-01-13',hours:5,subjects:{
+Physics:[{title:'Round 2',items:['Semiconductors','Rotational Motion']}],
+Chemistry:[{title:'Round 2',items:['Structure of Atom','Electrochemistry & Solutions','Mole Concept & Redox']}],
+Mathematics:[{title:'Round 2',items:['Integration','Differential Equations','Area Under Curves','Binomial Theorem']}] }},
+{n:41,date:'2027-01-14',hours:7,subjects:{
+Physics:[{title:'QFT · Full mock test',items:['Take the QFT (3 hours, full syllabus)']},{title:'Round 2',items:['Wave Optics & EM Waves','Mechanical Properties of Fluids & Solids','Heat & Thermodynamics']}],
+Chemistry:[{title:'QFT · Review',items:['Check it: mark wrong or guessed questions']},{title:'Round 2',items:['Chemical Bonding & Periodicity']}],
+Mathematics:[{title:'QFT · Score analysis',items:['Note the 3 chapters that cost the most marks']},{title:'Round 2',items:['Permutation & Combination']}] }},
+{n:42,date:'2027-01-15',hours:6.5,subjects:{
+Physics:[{title:'QFT · Full mock test',items:['Take the QFT (3 hours, full syllabus)']}],
+Chemistry:[{title:'QFT · Review',items:['Check it: mark wrong or guessed questions']},{title:'Round 2',items:['Thermodynamics','Amines']}],
+Mathematics:[{title:'QFT · Score analysis',items:['Note the 3 chapters that cost the most marks']},{title:'Round 2',items:['Probability','Quadratic Equations']}] }}
+];
+
+const SUBJECTS=['Physics','Chemistry','Mathematics'];
+const STORAGE_KEY='jee-revision-companion-v1';
+// Progress lives only in the visitor's own browser (localStorage), so every user has a separate copy.
+const emptyData=()=>({completed:{},notes:{}});
+const isObject=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+function parseData(raw){const p=JSON.parse(raw);if(!isObject(p))throw new Error('Unexpected saved data');return{completed:isObject(p.completed)?p.completed:{},notes:isObject(p.notes)?p.notes:{}};}
+let saved=emptyData();
+try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){try{saved=parseData(raw);}catch(e){localStorage.setItem(STORAGE_KEY+'-unreadable',raw);console.warn('Saved progress was unreadable; kept a copy',e);}}}catch(e){console.warn('Could not read saved progress',e)}
+// Keep several open tabs in step, so an older tab never overwrites newer progress.
+window.addEventListener('storage',e=>{if(e.key!==STORAGE_KEY&&e.key!==null)return;try{const raw=localStorage.getItem(STORAGE_KEY);saved=raw?parseData(raw):emptyData();}catch(err){return;}renderAll();});
+let selectedDay=1;
+let searchTerm='';
+let subjectFilter='all';
+let viewFilter='all';
+let pendingOnly=false;
+let timerSeconds=25*60,timerRemaining=25*60,timerRunning=false,timerInterval=null;
+let toastTimeout=null;
+const $=id=>document.getElementById(id);
+const fmtDate=iso=>new Date(iso+'T12:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+const fmtLong=iso=>new Date(iso+'T12:00:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const taskId=(day,subject,si,ii)=>`d${day}-s-${subject}-g${si}-i${ii}`;
+const revId=(day,subject,ii)=>`d${day}-r-${subject}-${ii}`;
+function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(saved));}catch(e){showToast('Browser storage is unavailable here — export a backup to keep your progress.')}}
+function localISODate(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function allDayTasks(day){let count=0,done=0;for(const subject of SUBJECTS){(day.subjects[subject]||[]).forEach((group,si)=>group.items.forEach((_,ii)=>{count++;if(saved.completed[taskId(day.n,subject,si,ii)])done++;}));(day.revision?.[subject]||[]).forEach((_,ii)=>{count++;if(saved.completed[revId(day.n,subject,ii)])done++;});}return{count,done,pct:count?Math.round(done/count*100):0}}
+function totals(){let count=0,done=0,daysDone=0;days.forEach(d=>{const t=allDayTasks(d);count+=t.count;done+=t.done;if(t.count&&t.done===t.count)daysDone++;});return{count,done,daysDone,pct:count?Math.round(done/count*100):0}}
+function dayMatches(day){const t=allDayTasks(day);if(viewFilter==='complete'&&(!t.count||t.done!==t.count))return false;if(viewFilter==='incomplete'&&t.count&&t.done===t.count)return false;const term=searchTerm.trim().toLowerCase();let hasMatch=!term;let hasPending=false;for(const subject of SUBJECTS){if(subjectFilter!=='all'&&subject!==subjectFilter)continue;for(let si=0;si<(day.subjects[subject]||[]).length;si++){const g=day.subjects[subject][si];const titleMatch=!!term&&g.title.toLowerCase().includes(term);for(let ii=0;ii<g.items.length;ii++){const item=g.items[ii];const matched=!term||titleMatch||item.toLowerCase().includes(term);if(matched)hasMatch=true;if(matched&&!saved.completed[taskId(day.n,subject,si,ii)])hasPending=true;}}const revisions=day.revision?.[subject]||[];for(let ii=0;ii<revisions.length;ii++){const matched=!term||revisions[ii].toLowerCase().includes(term);if(matched)hasMatch=true;if(matched&&!saved.completed[revId(day.n,subject,ii)])hasPending=true;}}if(!hasMatch)return false;if(pendingOnly&&!hasPending)return false;return true;}
+function visibleDays(){return days.filter(dayMatches)}
+function renderStats(){const t=totals();$('overallPercent').textContent=t.pct+'%';$('overallBar').style.width=t.pct+'%';$('overallDetail').textContent=`${t.done} of ${t.count} checklist items completed`;$('daysDone').textContent=`${t.daysDone} / 42`;$('topicsDone').textContent=t.done;const today=localISODate();const todayDay=days.find(d=>d.date===today);$('todayLabel').textContent=todayDay?`Day ${String(todayDay.n).padStart(2,'0')}`:'42-day plan';$('todaySub').textContent=todayDay?'Today · '+fmtDate(todayDay.date):'Use the calendar to pick a day';}
+function renderNav(){const filtered=visibleDays();if(!filtered.length)selectedDay=null;else if(!filtered.some(d=>d.n===selectedDay))selectedDay=filtered[0].n;$('dayGrid').innerHTML=filtered.map(d=>{const t=allDayTasks(d);const today=localISODate()===d.date;return `<button class="day-btn ${d.n===selectedDay?'active':''} ${t.count&&t.done===t.count?'complete':''} ${today?'today':''}" data-day="${d.n}" type="button" aria-label="Day ${d.n}, ${fmtDate(d.date)}, ${t.pct}% complete"><b>${String(d.n).padStart(2,'0')}</b><small>${new Date(d.date+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</small></button>`}).join('');$('visibleDays').textContent=`${filtered.length} day${filtered.length===1?'':'s'} shown`;}
+function taskMarkup(label,key,headingMatched=false){const checked=!!saved.completed[key];if(pendingOnly&&checked)return '';const term=searchTerm.trim().toLowerCase();if(term&&!headingMatched&&!label.toLowerCase().includes(term))return '';return `<li><label class="task ${checked?'done':''}"><input type="checkbox" data-task="${esc(key)}" ${checked?'checked':''} aria-label="Mark ${esc(label)} ${checked?'incomplete':'complete'}" /><span>${esc(label)}</span></label></li>`;}
+function topicMarkup(day,subject,group,si){const term=searchTerm.trim().toLowerCase();if(subjectFilter!=='all'&&subject!==subjectFilter)return '';const titleMatch=term&&group.title.toLowerCase().includes(term);const groupHasMatch=group.items.some(x=>x.toLowerCase().includes(term));if(term&&!titleMatch&&!groupHasMatch)return '';const items=group.items.map((item,ii)=>taskMarkup(item,taskId(day.n,subject,si,ii),!!titleMatch)).filter(Boolean).join('');if(pendingOnly&&!items)return '';if(term&&!titleMatch&&!items)return '';return `<section class="topic"><h4>${esc(group.title)}</h4>${group.items.length?`<ul class="task-list">${items}</ul>`:'<div class="empty-revision">No subtopic checkbox listed in the source for this heading.</div>'}</section>`;}
+function subjectMarkup(day,subject){if(subjectFilter!=='all'&&subject!==subjectFilter)return '';const groups=day.subjects[subject]||[];const html=groups.map((g,i)=>topicMarkup(day,subject,g,i)).filter(Boolean).join('');if(!html)return '';const count=groups.reduce((n,g)=>n+g.items.length,0);return `<article class="subject-card"><div class="subject-head"><h3>${subject}</h3><span>${count} checklist item${count===1?'':'s'}</span></div>${html}</article>`;}
+function revisionMarkup(day){if(!day.revision)return '';const hasSubject=SUBJECTS.some(s=>(day.revision[s]||[]).length);if(!hasSubject)return '';const cols=SUBJECTS.map(subject=>{if(subjectFilter!=='all'&&subject!==subjectFilter)return '';const entries=day.revision[subject]||[];const items=entries.map((entry,i)=>taskMarkup(entry,revId(day.n,subject,i))).filter(Boolean).join('');if(!entries.length||!items)return '';return `<div class="revision-col"><h4>${subject}</h4><ul class="task-list">${items}</ul></div>`}).filter(Boolean).join('');if(!cols)return '';return `<section class="revision"><div class="revision-head"><strong>Revision loop</strong><span>About ${day.revision.minutes} min</span></div><div class="revision-grid">${cols}</div></section>`;}
+function renderDay(){const day=days.find(d=>d.n===selectedDay);if(!day){$('mainCard').innerHTML='<div class="empty-state"><strong>No days match that search.</strong>Try a different topic or clear one of the filters.</div>';return;}const t=allDayTasks(day);const subjects=SUBJECTS.map(s=>subjectMarkup(day,s)).filter(Boolean).join('');const revision=revisionMarkup(day);const empty=(!subjects&&!revision);$('mainCard').innerHTML=`<div class="day-heading"><div><div class="day-kicker">Your checklist · Day ${String(day.n).padStart(2,'0')}</div><h2 class="day-title">${fmtLong(day.date)}</h2><div class="day-subtitle">Estimated study time: <strong>${day.hours} hours</strong> · ${t.done} of ${t.count} items complete</div></div><div class="day-completion"><strong>${t.pct}%</strong><span>day progress</span><div class="day-progress"><span style="width:${t.pct}%"></span></div></div></div><div class="day-controls"><div class="control-hint">Tick each item as you finish it. Revision tasks are tracked separately.</div><div class="day-arrows"><button type="button" id="prevDay" aria-label="Previous day" ${day.n===1?'disabled':''}>‹</button><button type="button" id="nextDay" aria-label="Next day" ${day.n===42?'disabled':''}>›</button></div></div>${empty?'<div class="empty-state"><strong>Nothing to show here.</strong>Change the subject, search, or pending-only filter.</div>':`<div class="subject-grid">${subjects}</div>${revision}`}<div class="notes-panel"><div class="notes-label"><strong>Quick notes</strong><span>Save a mistake, doubt, or formula to revisit</span></div><textarea class="notes" id="dayNotes" placeholder="What felt tricky today? Which questions should you revisit?">${esc(saved.notes[day.n]||'')}</textarea></div><div class="bottom-row"><span class="save-hint">✓ Progress saves automatically on this device.</span><div class="bottom-actions"><button class="btn" id="printDay" type="button">Print this day</button><button class="btn primary" id="todayBtn" type="button">Go to today</button></div></div>`;
+const notes=$('dayNotes');if(notes){notes.addEventListener('input',()=>{saved.notes[day.n]=notes.value;persist();});}
+const prev=$('prevDay');if(prev)prev.addEventListener('click',()=>selectDay(day.n-1));const next=$('nextDay');if(next)next.addEventListener('click',()=>selectDay(day.n+1));const print=$('printDay');if(print)print.addEventListener('click',()=>window.print());const todayBtn=$('todayBtn');if(todayBtn)todayBtn.addEventListener('click',jumpToToday);
+}
+function selectDay(n){selectedDay=Math.max(1,Math.min(42,n));renderNav();renderDay();}
+function renderAll(){renderStats();renderNav();renderDay();}
+function showToast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>el.classList.remove('show'),2300)}
+function celebrate(){const wrap=$('confetti');wrap.innerHTML='';for(let i=0;i<44;i++){const bit=document.createElement('i');bit.style.left=(Math.random()*100)+'%';bit.style.animationDelay=(Math.random()*.25)+'s';bit.style.background=['#a87954','#d1ad87','#78896e','#e0c3a5','#9b6c4d'][i%5];bit.style.transform=`rotate(${Math.random()*180}deg)`;wrap.appendChild(bit);}setTimeout(()=>wrap.innerHTML='',1900)}
+function jumpToToday(){const today=localISODate();const match=days.find(d=>d.date===today);if(match){selectDay(match.n);showToast('You’re on today’s plan.');}else{showToast('Today is outside this 42-day schedule.');}}
+$('dayGrid').addEventListener('click',e=>{const btn=e.target.closest('[data-day]');if(btn)selectDay(Number(btn.dataset.day));});
+document.addEventListener('change',e=>{const box=e.target.closest('input[data-task]');if(!box)return;const key=box.dataset.task;const was=!!saved.completed[key];if(box.checked)saved.completed[key]=true;else delete saved.completed[key];persist();renderAll();if(box.checked&&!was){const t=totals();if(t.done===t.count)celebrate();else{const d=days.find(x=>x.n===selectedDay);const p=allDayTasks(d);if(p.count&&p.done===p.count)celebrate();}}});
+$('searchInput').addEventListener('input',e=>{searchTerm=e.target.value;renderAll();});$('subjectFilter').addEventListener('change',e=>{subjectFilter=e.target.value;renderAll();});$('viewFilter').addEventListener('change',e=>{viewFilter=e.target.value;renderAll();});$('pendingOnly').addEventListener('change',e=>{pendingOnly=e.target.checked;renderAll();});
+$('exportBtn').addEventListener('click',()=>{const payload={app:'JEE Main Revision Companion',version:1,exportedAt:new Date().toISOString(),completed:saved.completed,notes:saved.notes};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='jee-revision-progress.json';a.click();URL.revokeObjectURL(url);showToast('Progress backup exported.');});
+$('importBtn').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data||typeof data.completed!=='object'||typeof data.notes!=='object')throw new Error('Invalid backup');saved={completed:data.completed||{},notes:data.notes||{}};persist();renderAll();showToast('Progress restored from backup.');}catch(err){showToast('That file does not look like a valid progress backup.');}e.target.value='';});
+
+// A small, optional Pomodoro-style timer. It runs only while this page is open.
+function timerDisplay(){const m=Math.floor(timerRemaining/60),s=timerRemaining%60;$('timerDisplay').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
+function stopTimer(){timerRunning=false;clearInterval(timerInterval);timerInterval=null;$('timerStart').textContent='Start';}
+function startTimer(){if(timerRunning){stopTimer();return;}timerRunning=true;$('timerStart').textContent='Pause';timerInterval=setInterval(()=>{timerRemaining--;timerDisplay();if(timerRemaining<=0){stopTimer();$('timerMode').textContent='Session complete';showToast('Nice work. Take a little breather.');try{const audio=new AudioContext();const osc=audio.createOscillator();const gain=audio.createGain();osc.connect(gain);gain.connect(audio.destination);osc.frequency.value=660;gain.gain.value=.07;osc.start();osc.stop(audio.currentTime+.18);}catch(e){}}},1000);}
+function setTimer(minutes,mode){stopTimer();timerSeconds=minutes*60;timerRemaining=timerSeconds;$('timerMode').textContent=mode;timerDisplay();}
+$('timerFab').addEventListener('click',()=>$('timerPanel').classList.toggle('open'));$('timerClose').addEventListener('click',()=>$('timerPanel').classList.remove('open'));$('timerStart').addEventListener('click',startTimer);$('timerReset').addEventListener('click',()=>{stopTimer();timerRemaining=timerSeconds;timerDisplay();});document.querySelectorAll('.timer-presets button').forEach(b=>b.addEventListener('click',()=>setTimer(Number(b.dataset.minutes),b.dataset.mode)));
+
+// Start at the current day when the date falls inside the supplied plan.
+const todayISO=localISODate();const initial=days.find(d=>d.date===todayISO);if(initial)selectedDay=initial.n;renderAll();timerDisplay();
+</script>
+</body>
+</html>
